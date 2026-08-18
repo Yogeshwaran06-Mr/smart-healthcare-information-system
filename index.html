@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartCare India - Modern, responsive Smart Healthcare Information System for Indian hospitals, doctors, OPD appointment booking, and emergency safety support.">
+  <meta name="theme-color" content="#0284c7">
+  <title>SmartCare India – Smart Healthcare Information System</title>
+
+  <!-- Google Fonts & Font Awesome 6 Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top Emergency Announcement Bar -->
+  <div class="emergency-top-bar">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 0.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span class="emergency-badge-pulse" data-i18n="nationalEmergency"><i class="fas fa-triangle-exclamation"></i> 24x7 National Emergency</span>
+        <span data-i18n="emergencyAnnouncement">Call <strong>112</strong> (All-in-One) or <strong>108</strong> (Ambulance) for critical medical emergencies</span>
+      </div>
+      <div class="emergency-links">
+        <a href="tel:108" data-i18n="ambulance108"><i class="fas fa-phone"></i> 108 Ambulance</a>
+        <a href="tel:104" data-i18n="bloodBank104"><i class="fas fa-droplet"></i> 104 Blood Bank</a>
+        <a href="#emergency" data-i18n="emergencySosCenter" style="background: rgba(255,255,255,0.25); padding: 0.2rem 0.6rem; border-radius: 4px; text-decoration: none;"><i class="fas fa-truck-medical"></i> Emergency SOS Center</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-heart-pulse"></i>
+        </div>
+        <div class="brand-name">
+          <span class="brand-title">SmartCare <span>India</span></span>
+          <span class="brand-sub" data-i18n="appSubtitle">Smart Healthcare System</span>
+        </div>
+      </a>
+
+      <!-- Desktop & Mobile Navigation Links -->
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active" data-i18n="home"><i class="fas fa-house"></i> Home</a>
+        <a href="#hospitals" class="nav-link" data-i18n="findHospitals"><i class="fas fa-hospital"></i> Find Hospitals</a>
+        <a href="#doctors" class="nav-link" data-i18n="findDoctors"><i class="fas fa-user-md"></i> Find Doctors</a>
+        <a href="#book" class="nav-link" data-i18n="bookOpd"><i class="fas fa-calendar-check"></i> Book OPD</a>
+        <a href="#health-info" class="nav-link" data-i18n="healthInfo"><i class="fas fa-book-medical"></i> Health Info</a>
+        <a href="#emergency" class="nav-link emergency-nav" data-i18n="emergency"><i class="fas fa-shield-heart"></i> Emergency & Safety</a>
+        <a href="#dashboard" class="nav-link" id="nav-dashboard-link" data-i18n="dashboard" style="display: none;"><i class="fas fa-columns"></i> Dashboard</a>
+      </nav>
+
+      <!-- Auth, Language Selector and Actions -->
+      <div class="nav-actions">
+        <!-- Language Selector -->
+        <div class="lang-selector-container">
+          <select id="nav-lang-select" class="lang-selector-select" aria-label="Select Language">
+            <option value="en" selected>English ▼</option>
+            <option value="hi">हिंदी (Hindi) ▼</option>
+            <option value="ta">தமிழ் (Tamil) ▼</option>
+            <option value="te">తెలుగు (Telugu) ▼</option>
+            <option value="ml">മലയാളം (Malayalam) ▼</option>
+            <option value="kn">ಕನ್ನಡ (Kannada) ▼</option>
+            <option value="bn">বাংলা (Bengali) ▼</option>
+            <option value="mr">मराठी (Marathi) ▼</option>
+            <option value="gu">ગુજરાતી (Gujarati) ▼</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi) ▼</option>
+            <option value="or">ଓଡ଼ିଆ (Odia) ▼</option>
+            <option value="as">অসমীয়া (Assamese) ▼</option>
+            <option value="ur">اردو (Urdu) ▼</option>
+          </select>
+        </div>
+
+        <div id="nav-auth-actions" style="display: flex; gap: 0.5rem; align-items: center;">
+          <!-- Populated dynamically by auth.js -->
+          <a href="#login" class="btn btn-outline-primary btn-sm" data-i18n="login"><i class="fas fa-sign-in-alt"></i> Login</a>
+          <a href="#register" class="btn btn-primary btn-sm" data-i18n="register"><i class="fas fa-user-plus"></i> Register</a>
+        </div>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle-btn" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 1. HOME PAGE VIEW -->
+  <!-- ========================================================================= -->
+  <main id="view-home" class="page-view active">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="flag-india">🇮🇳</span>
+            <span data-i18n="heroBadge">Empowering Indian Healthcare Access</span>
+          </div>
+          <h1 class="hero-title">
+            <span data-i18n="heroTitleLine1">Smart Healthcare,</span> <br>
+            <span class="text-gradient" data-i18n="heroTitleGradient">Accessible to Everyone</span>
+          </h1>
+          <p class="hero-description" data-i18n="heroDescription">
+            Discover verified top multi-specialty hospitals, consult experienced doctors, book instant hospital OPD queue tokens, and access 24x7 emergency medical guidance across India.
+          </p>
+
+          <!-- 4 Quick Action Cards -->
+          <div class="hero-quick-actions">
+            <a href="#hospitals" class="quick-action-card">
+              <div class="quick-action-icon"><i class="fas fa-hospital"></i></div>
+              <div class="quick-action-info">
+                <h4 data-i18n="findHospital">Find Hospital</h4>
+                <p data-i18n="quickHospitalSubtitle">Top AIIMS, Apollo & Civil</p>
+              </div>
+            </a>
+
+            <a href="#doctors" class="quick-action-card doctor-card">
+              <div class="quick-action-icon"><i class="fas fa-user-md"></i></div>
+              <div class="quick-action-info">
+                <h4 data-i18n="findDoctor">Find Doctor</h4>
+                <p data-i18n="quickDoctorSubtitle">Cardiology, Ortho, Phys</p>
+              </div>
+            </a>
+
+            <a href="#book" class="quick-action-card booking-card">
+              <div class="quick-action-icon"><i class="fas fa-calendar-plus"></i></div>
+              <div class="quick-action-info">
+                <h4 data-i18n="bookAppointment">Book Appointment</h4>
+                <p data-i18n="quickBookingSubtitle">Instant OPD Digital Slip</p>
+              </div>
+            </a>
+
+            <a href="#emergency" class="quick-action-card emergency-card" id="hero-sos-btn">
+              <div class="quick-action-icon"><i class="fas fa-truck-medical"></i></div>
+              <div class="quick-action-info">
+                <h4 style="color: var(--danger);" data-i18n="emergencySos">Emergency SOS</h4>
+                <p data-i18n="quickSosSubtitle">112 / 108 Direct Dispatch</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Hero Search Bar -->
+          <div class="hero-search-wrapper">
+            <i class="fas fa-search" style="color: var(--text-muted); margin-left: 0.75rem;"></i>
+            <input type="text" id="hero-search-input" class="hero-search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search doctor name, hospital, or specialty...">
+            <select id="hero-city-select" class="hero-search-select">
+              <option value="">All Cities</option>
+            </select>
+            <button type="button" id="hero-search-btn" class="btn btn-primary" data-i18n="search">
+              <i class="fas fa-arrow-right"></i> Search
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Visual Stack -->
+        <div class="hero-visual-wrapper">
+          <div class="hero-main-card">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" alt="Indian Healthcare Medical Care" class="hero-image-cover">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h4 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0.2rem;" data-i18n="ayushmanReady">Ayushman & ABHA Ready</h4>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;" data-i18n="ayushmanSubtitle">Empowering digital public health infrastructure</p>
+              </div>
+              <span class="badge badge-emerald" data-i18n="verifiedNetwork"><i class="fas fa-circle-check"></i> Verified Network</span>
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-stat-badge stat-1 floating-anim">
+            <div class="stat-icon-circle blue">
+              <i class="fas fa-bed-pulse"></i>
+            </div>
+            <div>
+              <strong data-i18n="liveBedTracker">500+ ICU & Wards</strong>
+              <span>Live Bed Tracker</span>
+            </div>
+          </div>
+
+          <div class="floating-stat-badge stat-2 floating-anim" style="animation-delay: 1.5s;">
+            <div class="stat-icon-circle">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <strong data-i18n="quickOpd">15-Min Quick OPD</strong>
+              <span>Zero-Wait Token Slip</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Overview Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="suiteTag"><i class="fas fa-sparkles"></i> Comprehensive Healthcare Suite</span>
+          <h2 class="section-title" data-i18n="suiteTitle">Everything You Need for Smarter Healthcare</h2>
+          <p class="section-subtitle" data-i18n="suiteSubtitle">Designed to simplify doctor consultations, hospital transparency, and medical awareness across Indian cities.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-card-icon"><i class="fas fa-hospital-user"></i></div>
+            <h3 data-i18n="serviceHospitalTitle">Multi-City Hospital Directory</h3>
+            <p data-i18n="serviceHospitalDesc">Explore government and private super-specialty hospitals in Delhi, Mumbai, Bengaluru, Chennai, and more with live bed status indicators.</p>
+            <a href="#hospitals" class="service-link" data-i18n="findNearestHospital">Find Nearest Hospital <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-icon"><i class="fas fa-user-doctor"></i></div>
+            <h3 data-i18n="serviceDoctorTitle">Verified Specialist Doctors</h3>
+            <p data-i18n="serviceDoctorDesc">Connect with top cardiologists, dermatologists, pediatricians, and surgeons with transparent consultation fees and real timings.</p>
+            <a href="#doctors" class="service-link" data-i18n="browseSpecialists">Browse Specialists <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-icon"><i class="fas fa-ticket-simple"></i></div>
+            <h3 data-i18n="serviceOpdTitle">Instant Digital OPD Tokens</h3>
+            <p data-i18n="serviceOpdDesc">Book confirmed time slots and generate downloadable, printable official OPD consultation slips to avoid long hospital queues.</p>
+            <a href="#book" class="service-link" data-i18n="bookAppointment">Book Appointment <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-icon"><i class="fas fa-id-card-clip"></i></div>
+            <h3 data-i18n="serviceDashboardTitle">Patient Health Dashboard</h3>
+            <p data-i18n="serviceDashboardDesc">Track your vitals (BP, Sugar, Pulse, BMI), access ABHA digital cards, and manage your upcoming and past medical consultation records.</p>
+            <a href="#dashboard" class="service-link" data-i18n="openDashboard">Open Dashboard <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-icon"><i class="fas fa-notes-medical"></i></div>
+            <h3 data-i18n="serviceHealthTitle">Health & Disease Library</h3>
+            <p data-i18n="serviceHealthDesc">Access evidence-backed health articles on Diabetes, Dengue, Thyroid, and lifestyle nutrition tailored for Indian diets.</p>
+            <a href="#health-info" class="service-link" data-i18n="readHealthGuides">Read Health Guides <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card-icon"><i class="fas fa-truck-medical"></i></div>
+            <h3 data-i18n="serviceEmergencyTitle">24x7 Emergency SOS Center</h3>
+            <p data-i18n="serviceEmergencyDesc">Direct 1-tap dialer for 112, 108 Ambulance, 104 Blood Banks, trauma centers, and life-saving step-by-step first aid guides.</p>
+            <a href="#emergency" class="service-link" style="color: var(--danger);" data-i18n="emergencySupport">Emergency Support <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Health Awareness Ribbon -->
+    <section style="padding: 0 0 5rem 0;">
+      <div class="container">
+        <div class="health-awareness-banner">
+          <div>
+            <span class="badge badge-emerald" style="margin-bottom: 0.75rem; background: rgba(255,255,255,0.2); color: #fff;" data-i18n="publicHealthAdvisory">
+              <i class="fas fa-bullhorn"></i> Public Health Advisory
+            </span>
+            <h3 data-i18n="monsoonTitle">Seasonal Wellness & Monsoon Fever Prevention</h3>
+            <p data-i18n="monsoonDesc">Check standing water coolers, consume clean boiled water, and consult a physician immediately if experiencing high fever with retro-orbital pain.</p>
+          </div>
+          <a href="#health-info" class="btn btn-secondary btn-lg" style="background: #ffffff; color: var(--emerald-dark); font-weight: 700; border: none;" data-i18n="exploreDiseaseGuide">
+            <i class="fas fa-book-medical"></i> Explore Disease Guide
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 2. LOGIN / REGISTER VIEW -->
+  <!-- ========================================================================= -->
+  <main id="view-login" class="page-view">
+    <div class="auth-page-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+          <h2 data-i18n="portalTitle">SmartCare Patient Portal</h2>
+          <p data-i18n="portalSubtitle">Access your health records, OPD tokens, and doctor appointments</p>
+        </div>
+
+        <!-- 1-Click College Demo Button -->
+        <div class="demo-login-box">
+          <p><i class="fas fa-graduation-cap"></i> <strong data-i18n="collegeDemo">College Micro-Project Demo Quick Login</strong></p>
+          <button type="button" id="btn-quick-demo-login" class="btn btn-emerald btn-sm btn-full" data-i18n="oneClickDemo">
+            <i class="fas fa-bolt"></i> 1-Click Login as Demo Patient (Rahul Verma)
+          </button>
+        </div>
+
+        <!-- Auth Tabs (Login vs Register) -->
+        <div class="tabs-header" style="margin-bottom: 1.5rem;">
+          <button class="tab-btn active" id="auth-tab-login" style="flex: 1; justify-content: center;" data-i18n="patientLogin">
+            <i class="fas fa-sign-in-alt"></i> Patient Login
+          </button>
+          <button class="tab-btn" id="auth-tab-register" style="flex: 1; justify-content: center;" data-i18n="newRegistration">
+            <i class="fas fa-user-plus"></i> New Registration
+          </button>
+        </div>
+
+        <!-- Login Pane -->
+        <div id="auth-pane-login">
+          <form id="patient-login-form">
+            <div class="form-group">
+              <label class="form-label" data-i18n="emailOrPhone">Email or 10-Digit Mobile Number <span class="required">*</span></label>
+              <div class="input-icon-group">
+                <i class="fas fa-envelope"></i>
+                <input type="text" id="login-identifier" class="form-input" data-i18n-placeholder="emailOrPhone" placeholder="rahul.verma@demo.in or 9876543210" value="rahul.verma@demo.in" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="password">Password <span class="required">*</span></label>
+              <div class="input-icon-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="login-password" class="form-input" data-i18n-placeholder="enterPassword" placeholder="Enter password (demo123)" value="demo123" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: 0.75rem;" data-i18n="secureLogin">
+              <i class="fas fa-sign-in-alt"></i> Secure Patient Login
+            </button>
+          </form>
+        </div>
+
+        <!-- Register Pane -->
+        <div id="auth-pane-register" style="display: none;">
+          <form id="patient-register-form">
+            <div class="form-group">
+              <label class="form-label" data-i18n="fullName">Full Name <span class="required">*</span></label>
+              <input type="text" id="reg-name" class="form-input" placeholder="e.g. Anjali Sharma" required>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label class="form-label" data-i18n="emailAddress">Email Address <span class="required">*</span></label>
+                <input type="email" id="reg-email" class="form-input" placeholder="name@example.com" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" data-i18n="mobileNumber">10-Digit Mobile <span class="required">*</span></label>
+                <input type="tel" id="reg-phone" class="form-input" placeholder="98765 00000" maxlength="10" required>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+              <div class="form-group">
+                <label class="form-label" data-i18n="age">Age</label>
+                <input type="number" id="reg-age" class="form-input" value="28" min="1" max="110">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" data-i18n="gender">Gender</label>
+                <select id="reg-gender" class="form-select">
+                  <option value="Male" data-i18n="male">Male</option>
+                  <option value="Female" data-i18n="female">Female</option>
+                  <option value="Other" data-i18n="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" data-i18n="bloodGroup">Blood Group</label>
+                <select id="reg-blood-group" class="form-select">
+                  <option value="O +ve">O +ve</option>
+                  <option value="A +ve">A +ve</option>
+                  <option value="B +ve">B +ve</option>
+                  <option value="AB +ve">AB +ve</option>
+                  <option value="O -ve">O -ve</option>
+                  <option value="A -ve">A -ve</option>
+                  <option value="B -ve">B -ve</option>
+                  <option value="AB -ve">AB -ve</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="cityState">City / State</label>
+              <input type="text" id="reg-city" class="form-input" placeholder="e.g. Bengaluru, Karnataka">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="createPassword">Create Password <span class="required">*</span></label>
+              <input type="password" id="reg-password" class="form-input" placeholder="At least 6 characters" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: 0.5rem;" data-i18n="createAccount">
+              <i class="fas fa-id-card"></i> Create Account & Health ID
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 3. PATIENT DASHBOARD VIEW -->
+  <!-- ========================================================================= -->
+  <main id="view-dashboard" class="page-view">
+    <!-- Header Banner with User Profile & ABHA Digital Card -->
+    <div class="dashboard-header-banner">
+      <div class="container dashboard-user-bar">
+        <div class="user-profile-meta">
+          <div class="user-avatar-large" id="dash-user-avatar">R</div>
+          <div>
+            <h2 id="dash-user-name">Rahul Verma</h2>
+            <p id="dash-user-sub"><i class="fas fa-id-card"></i> Patient ID: PT-2026-9812 | <i class="fas fa-phone"></i> +91 98765 43210</p>
+          </div>
+        </div>
+
+        <!-- ABHA Digital Health Card -->
+        <div class="abha-health-card">
+          <div class="abha-card-top">
+            <span class="abha-logo"><i class="fas fa-shield-heart"></i> ABHA HEALTH ID</span>
+            <span class="badge badge-emerald" style="font-size: 0.65rem; padding: 0.15rem 0.45rem;" data-i18n="verifiedNetwork">VERIFIED</span>
+          </div>
+          <div class="abha-number" id="dash-abha-number">91-4520-8819-3201</div>
+          <div style="font-size: 0.85rem; font-weight: 600;" id="dash-abha-holder">Rahul Verma</div>
+          <div class="abha-meta-row" style="margin-top: 0.4rem;">
+            <span id="dash-abha-blood">Blood: O +ve</span>
+            <span id="dash-abha-dob">Age: 28 Yrs (Male)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Body -->
+    <section class="section" style="padding-top: 4rem;">
+      <div class="container">
+        
+        <!-- Vitals Overview Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h3 style="font-size: 1.35rem;" data-i18n="vitalsTracker"><i class="fas fa-heartbeat" style="color: var(--primary);"></i> Health Vitals Tracker</h3>
+          <button class="btn btn-outline-primary btn-sm" onclick="SmartCareDashboard.openVitalsLogModal()" data-i18n="logNewVitals">
+            <i class="fas fa-plus-circle"></i> Log New Vitals
+          </button>
+        </div>
+
+        <div class="vitals-grid">
+          <div class="vital-card bp">
+            <div class="vital-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div class="vital-info">
+              <span data-i18n="bloodPressure">Blood Pressure</span>
+              <strong id="dash-vital-bp">118/78 mmHg</strong>
+            </div>
+          </div>
+
+          <div class="vital-card pulse">
+            <div class="vital-icon"><i class="fas fa-wave-square"></i></div>
+            <div class="vital-info">
+              <span data-i18n="pulseRate">Pulse Rate</span>
+              <strong id="dash-vital-pulse">72 bpm</strong>
+            </div>
+          </div>
+
+          <div class="vital-card sugar">
+            <div class="vital-icon"><i class="fas fa-droplet"></i></div>
+            <div class="vital-info">
+              <span data-i18n="bloodSugar">Blood Sugar</span>
+              <strong id="dash-vital-sugar">94 mg/dL</strong>
+            </div>
+          </div>
+
+          <div class="vital-card bmi">
+            <div class="vital-icon"><i class="fas fa-weight-scale"></i></div>
+            <div class="vital-info">
+              <span data-i18n="bmi">Body Mass Index (BMI)</span>
+              <strong id="dash-vital-bmi">22.4 (Normal)</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Layout: Upcoming Appointments & Medical History -->
+        <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2.5rem; align-items: flex-start;">
+          
+          <!-- Upcoming Appointments List -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <h3 style="font-size: 1.35rem;" data-i18n="upcomingVisits"><i class="fas fa-calendar-check" style="color: var(--primary);"></i> Upcoming Scheduled OPD Visits</h3>
+              <a href="#book" class="btn btn-primary btn-sm" data-i18n="bookOpd"><i class="fas fa-plus"></i> Book OPD</a>
+            </div>
+
+            <div id="dash-upcoming-appointments-list" class="appointment-list">
+              <!-- Rendered dynamically by dashboard.js -->
+            </div>
+          </div>
+
+          <!-- Past History & Quick Support Box -->
+          <div>
+            <h3 style="font-size: 1.35rem; margin-bottom: 1.25rem;" data-i18n="consultationHistory"><i class="fas fa-clock-rotate-left" style="color: var(--secondary);"></i> Consultation History</h3>
+            <div id="dash-past-appointments-list">
+              <!-- Rendered dynamically by dashboard.js -->
+            </div>
+
+            <!-- Emergency Card in Dashboard -->
+            <div style="background: var(--danger-light); border: 1px solid #fca5a5; border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1.5rem;">
+              <h4 style="color: var(--danger); font-size: 1.1rem; margin-bottom: 0.5rem;" data-i18n="needUrgentCare"><i class="fas fa-truck-medical"></i> Need Urgent Medical Care?</h4>
+              <p style="font-size: 0.85rem; color: #991b1b; margin-bottom: 1rem;" data-i18n="urgentCareDesc">
+                Trigger the instant emergency SOS alert or dial <strong>108</strong> immediately for paramedic assistance.
+              </p>
+              <a href="#emergency" class="btn btn-danger btn-sm btn-full" data-i18n="goToEmergencyCenter">
+                <i class="fas fa-shield-heart"></i> Go to Emergency Center
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 4. FIND HOSPITALS VIEW -->
+  <!-- ========================================================================= -->
+  <main id="view-hospitals" class="page-view">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="networkExcellence"><i class="fas fa-hospital"></i> Network of Excellence</span>
+          <h2 class="section-title" data-i18n="hospitalPageTitle">Find Top Multi-Specialty Hospitals</h2>
+          <p class="section-subtitle" data-i18n="hospitalPageSubtitle">Search government and private super-specialty hospitals across India with real-time bed availability indicators.</p>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="hospitals-filter-bar">
+          <div style="display: flex; gap: 0.75rem; flex: 1; min-width: 260px;">
+            <div class="input-icon-group" style="width: 100%;">
+              <i class="fas fa-search"></i>
+              <input type="text" id="hospital-search-input" class="form-input" data-i18n-placeholder="hospitalSearchPlaceholder" placeholder="Search hospital by name or landmark...">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <select id="hospital-filter-city" class="form-select" style="min-width: 160px;">
+              <option value="" data-i18n="allCities">All Cities</option>
+            </select>
+
+            <select id="hospital-filter-dept" class="form-select" style="min-width: 180px;">
+              <option value="" data-i18n="allDepartments">All Departments</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Hospitals Grid Container -->
+        <div id="hospitals-container" class="hospitals-grid">
+          <!-- Rendered dynamically by search-filter.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 5. FIND DOCTORS VIEW -->
+  <!-- ========================================================================= -->
+  <main id="view-doctors" class="page-view">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="expertCare"><i class="fas fa-user-md"></i> Expert Medical Care</span>
+          <h2 class="section-title" data-i18n="doctorPageTitle">Consult Leading Specialist Doctors</h2>
+          <p class="section-subtitle" data-i18n="doctorPageSubtitle">Filter by specialization, experience, hospital affiliation, and consultation fees.</p>
+        </div>
+
+        <!-- Doctor Filter Bar -->
+        <div class="hospitals-filter-bar">
+          <div style="display: flex; gap: 0.75rem; flex: 1; min-width: 260px;">
+            <div class="input-icon-group" style="width: 100%;">
+              <i class="fas fa-search"></i>
+              <input type="text" id="doctor-search-input" class="form-input" data-i18n-placeholder="doctorSearchPlaceholder" placeholder="Search doctor by name or condition...">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <select id="doctor-filter-dept" class="form-select" style="min-width: 180px;">
+              <option value="" data-i18n="allSpecializations">All Specializations</option>
+            </select>
+
+            <select id="doctor-filter-city" class="form-select" style="min-width: 160px;">
+              <option value="" data-i18n="allCities">All Cities</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Doctors Grid Container -->
+        <div id="doctors-container" class="doctors-grid">
+          <!-- Rendered dynamically by search-filter.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 6. APPOINTMENT BOOKING WIZARD -->
+  <!-- ========================================================================= -->
+  <main id="view-book" class="page-view">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="zeroQueue"><i class="fas fa-calendar-check"></i> Zero Queue Hospital OPD</span>
+          <h2 class="section-title" data-i18n="bookOpdTitle">Book Doctor OPD Appointment</h2>
+          <p class="section-subtitle" data-i18n="bookOpdSubtitle">Select hospital, choose your specialist, pick an available slot, and receive an instant digital queue token.</p>
+        </div>
+
+        <div class="booking-container-card">
+          <!-- Step Wizard Progress Bar -->
+          <div class="step-wizard">
+            <div class="wizard-step-item active" id="wizard-step-1">
+              <div class="wizard-step-circle">1</div>
+              <span class="wizard-step-label" data-i18n="step1Hospital">Hospital</span>
+            </div>
+            <div class="wizard-step-item" id="wizard-step-2">
+              <div class="wizard-step-circle">2</div>
+              <span class="wizard-step-label" data-i18n="step2Doctor">Doctor & Slot</span>
+            </div>
+            <div class="wizard-step-item" id="wizard-step-3">
+              <div class="wizard-step-circle">3</div>
+              <span class="wizard-step-label" data-i18n="step3Patient">Patient Info</span>
+            </div>
+            <div class="wizard-step-item" id="wizard-step-4">
+              <div class="wizard-step-circle">4</div>
+              <span class="wizard-step-label" data-i18n="step4Confirm">Confirm</span>
+            </div>
+          </div>
+
+          <!-- STEP 1: Hospital & Department -->
+          <div id="booking-step-1">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;" data-i18n="step1Heading">Step 1: Choose Hospital & Department</h3>
+            
+            <div class="form-group">
+              <label class="form-label" data-i18n="selectHospitalLabel">Select Hospital / Medical Institute <span class="required">*</span></label>
+              <select id="book-hospital-select" class="form-select">
+                <option value="" data-i18n="chooseHospital">-- Choose Hospital --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="deptLabel">Medical Specialization / Department</label>
+              <select id="book-department-select" class="form-select">
+                <option value="" data-i18n="allSpecializations">All Specializations</option>
+              </select>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+              <button type="button" class="btn btn-primary" onclick="SmartCareAppointment.goToStep(2)" data-i18n="continueToDoctor">
+                Continue to Doctor & Slots <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Doctor, Date & Time Slot -->
+          <div id="booking-step-2" style="display: none;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;" data-i18n="step2Heading">Step 2: Select Specialist & Time Slot</h3>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="specialistLabel">Specialist Consultant <span class="required">*</span></label>
+              <select id="book-doctor-select" class="form-select">
+                <option value="" data-i18n="chooseDoctor">-- Choose Specialist Doctor --</option>
+              </select>
+            </div>
+
+            <!-- Doctor Live Info Box Preview -->
+            <div id="selected-doctor-card-preview" style="margin-bottom: 1.5rem; display: none;"></div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="appointmentDate">Appointment Date <span class="required">*</span></label>
+              <input type="date" id="book-appointment-date" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="availableSlots">Available OPD Time Slot <span class="required">*</span></label>
+              <div id="time-slots-container" class="time-slots-grid">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+              <button type="button" class="btn btn-outline" onclick="SmartCareAppointment.goToStep(1)" data-i18n="back">
+                <i class="fas fa-arrow-left"></i> Back
+              </button>
+              <button type="button" class="btn btn-primary" onclick="SmartCareAppointment.goToStep(3)" data-i18n="patientDetails">
+                Patient Details <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Patient Information -->
+          <div id="booking-step-3" style="display: none;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;" data-i18n="step3Heading">Step 3: Patient & Visit Details</h3>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="patientFullName">Patient Full Name <span class="required">*</span></label>
+              <input type="text" id="book-patient-name" class="form-input" placeholder="e.g. Rahul Verma" value="Rahul Verma" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="mobileForSms">Mobile Number for SMS Confirmation <span class="required">*</span></label>
+              <input type="tel" id="book-patient-phone" class="form-input" placeholder="+91 98765 43210" value="+91 98765 43210" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="reasonForVisit">Reason for Visit / Symptoms Description</label>
+              <textarea id="book-patient-symptoms" class="form-textarea" rows="3" data-i18n-placeholder="reasonPlaceholder" placeholder="Briefly describe your symptoms or past diagnosis..."></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+              <button type="button" class="btn btn-outline" onclick="SmartCareAppointment.goToStep(2)" data-i18n="back">
+                <i class="fas fa-arrow-left"></i> Back
+              </button>
+              <button type="button" class="btn btn-primary" onclick="SmartCareAppointment.goToStep(4)" data-i18n="reviewSummary">
+                Review & Summary <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Review Summary & Confirm -->
+          <div id="booking-step-4" style="display: none;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;" data-i18n="step4Heading">Step 4: Review Booking & Confirm</h3>
+
+            <div class="booking-summary-box" id="booking-summary-content">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 2rem; font-size: 0.85rem; color: #166534;" data-i18n="noPaymentNotice">
+              <i class="fas fa-check-circle"></i> <strong>No Upfront Payment Required:</strong> Your booking guarantees a token slot. Consultation fee is collected at the hospital registration desk.
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <button type="button" class="btn btn-outline" onclick="SmartCareAppointment.goToStep(3)" data-i18n="back">
+                <i class="fas fa-arrow-left"></i> Back
+              </button>
+              <button type="button" class="btn btn-emerald btn-lg" onclick="SmartCareAppointment.confirmAppointment()" data-i18n="confirmGenerateToken">
+                <i class="fas fa-check-double"></i> Confirm & Generate Digital Token
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 7. HEALTH INFORMATION VIEW -->
+  <!-- ========================================================================= -->
+  <main id="view-health-info" class="page-view">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag emerald" data-i18n="healthKnowledge"><i class="fas fa-book-medical"></i> Health Knowledge Portal</span>
+          <h2 class="section-title" data-i18n="healthInfoTitle">Health Information & Disease Awareness</h2>
+          <p class="section-subtitle" data-i18n="healthInfoSubtitle">Evidence-based health guides on common conditions in India, symptoms checklist, prevention measures, and dietary tips.</p>
+        </div>
+
+        <!-- Strict Medical Disclaimer Banner -->
+        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; display: flex; gap: 1rem; align-items: flex-start;">
+          <i class="fas fa-triangle-exclamation" style="color: #d97706; font-size: 1.5rem; margin-top: 0.15rem;"></i>
+          <div>
+            <strong style="color: #92400e; font-size: 1rem; display: block; margin-bottom: 0.25rem;" data-i18n="disclaimerTitle">Important Medical Disclaimer:</strong>
+            <p style="color: #b45309; font-size: 0.85rem; margin: 0; line-height: 1.5;" data-i18n="disclaimerText">
+              This information is for educational purposes and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the guidance of a qualified doctor or healthcare provider with any questions you may have regarding a medical condition.
+            </p>
+          </div>
+        </div>
+
+        <!-- Disease Search Box -->
+        <div style="max-width: 600px; margin: 0 auto 2.5rem auto;">
+          <div class="input-icon-group">
+            <i class="fas fa-search"></i>
+            <input type="text" id="disease-search-input" class="form-input" data-i18n-placeholder="diseaseSearchPlaceholder" placeholder="Search disease, symptoms (e.g. fever, blood pressure, fatigue)...">
+          </div>
+        </div>
+
+        <!-- Diseases Grid -->
+        <div id="diseases-container" class="diseases-grid">
+          <!-- Rendered dynamically by search-filter.js -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 8. EMERGENCY & SAFETY VIEW -->
+  <!-- ========================================================================= -->
+  <main id="view-emergency" class="page-view">
+    <section class="section">
+      <div class="container">
+        
+        <!-- Red Glowing Emergency Hero Banner -->
+        <div class="emergency-hero-banner">
+          <div class="emergency-hero-grid">
+            <div>
+              <span class="badge" style="background: rgba(255,255,255,0.2); color: #fff; margin-bottom: 1rem;" data-i18n="emergencyHeroBadge">
+                <i class="fas fa-bell"></i> 24x7 National Emergency Support
+              </span>
+              <h2 data-i18n="emergencyHeroTitle">Instant Emergency Response & Helplines</h2>
+              <p data-i18n="emergencyHeroDesc">
+                In a critical, life-threatening situation, time is paramount. Tap the SOS button below to broadcast emergency coordinates or dial national emergency helplines directly.
+              </p>
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="tel:112" class="btn btn-lg" style="background: #ffffff; color: #dc2626; font-weight: 800; border: none;" data-i18n="call112">
+                  <i class="fas fa-phone"></i> Call 112 National Helpline
+                </a>
+                <a href="tel:108" class="btn btn-lg" style="background: rgba(0,0,0,0.3); color: #ffffff; border: 1px solid rgba(255,255,255,0.4);" data-i18n="call108">
+                  <i class="fas fa-ambulance"></i> Call 108 Ambulance
+                </a>
+              </div>
+            </div>
+
+            <!-- SOS Distress Simulator Box -->
+            <div class="sos-trigger-card">
+              <div class="sos-big-btn" id="section-sos-btn">
+                SOS
+              </div>
+              <strong style="color: #ffffff; font-size: 1.15rem; display: block;" data-i18n="sosBroadcast">1-Click SOS Broadcast</strong>
+              <span style="color: #fecaca; font-size: 0.8rem;" data-i18n="sosBroadcastSub">Transmits GPS Location & Alerts Contacts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urgent Notice Warning -->
+        <div style="background: #fee2e2; border-left: 5px solid #dc2626; border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1.25rem 1.5rem; margin-bottom: 3.5rem;">
+          <h4 style="color: #991b1b; margin-bottom: 0.25rem;" data-i18n="acuteEmergencyTitle"><i class="fas fa-exclamation-circle"></i> Acute Life-Threatening Emergencies:</h4>
+          <p style="color: #7f1d1d; font-size: 0.9rem; margin: 0;" data-i18n="acuteEmergencyText">
+            Users experiencing severe chest pain, stroke symptoms (facial drooping, slurred speech), heavy uncontrolled bleeding, or loss of consciousness should immediately contact local emergency medical services (<strong>112</strong> or <strong>108</strong>) or proceed to the nearest hospital casualty trauma center without delay.
+          </p>
+        </div>
+
+        <!-- National Helplines Grid -->
+        <div class="section-header" style="margin-bottom: 2rem;">
+          <h3 style="font-size: 1.75rem;" data-i18n="helplineSectionTitle"><i class="fas fa-phone-volume" style="color: var(--danger);"></i> Indian Emergency & Medical Helplines</h3>
+          <p class="section-subtitle" data-i18n="helplineSectionSubtitle">Toll-free numbers operational 24 hours a day across Indian states and union territories.</p>
+        </div>
+
+        <div id="helplines-container" class="helplines-grid">
+          <!-- Rendered dynamically by emergency.js -->
+        </div>
+
+        <!-- First Aid Guides -->
+        <div class="section-header" style="margin-bottom: 2.5rem; margin-top: 4rem;">
+          <span class="section-tag danger" data-i18n="firstAidSectionTag"><i class="fas fa-kit-medical"></i> Life Saving Knowledge</span>
+          <h3 style="font-size: 1.75rem;" data-i18n="firstAidSectionTitle">Step-by-Step Emergency First-Aid Guides</h3>
+          <p class="section-subtitle" data-i18n="firstAidSectionSubtitle">Essential action steps to stabilize patients prior to the arrival of emergency medical personnel.</p>
+        </div>
+
+        <div id="first-aid-container" class="first-aid-grid">
+          <!-- Rendered dynamically by emergency.js -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL DIALOGS -->
+  <!-- ========================================================================= -->
+
+  <!-- Hospital Details Modal -->
+  <div class="modal-overlay" id="hospital-detail-modal">
+    <div class="modal-container modal-lg">
+      <div class="modal-header">
+        <h3 id="hospital-modal-title"><i class="fas fa-hospital"></i> Hospital Details</h3>
+        <button class="modal-close-btn" data-modal-close aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="hospital-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Appointment Slip Modal -->
+  <div class="modal-overlay" id="appointment-slip-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3><i class="fas fa-ticket-alt" style="color: var(--primary);"></i> OPD Appointment Receipt</h3>
+        <button class="modal-close-btn" data-modal-close aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="appointment-slip-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close data-i18n="close">Close</button>
+        <button class="btn btn-primary" onclick="SmartCareAppointment.printSlip()" data-i18n="printSlip">
+          <i class="fas fa-print"></i> Print / Download Slip
+        </button>
+        <a href="#dashboard" class="btn btn-secondary" onclick="SmartCare.closeAllModals()" data-i18n="viewInDashboard">
+          <i class="fas fa-columns"></i> View in Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency SOS Modal -->
+  <div class="modal-overlay" id="sos-modal">
+    <div class="modal-container">
+      <div class="modal-header" style="background: var(--danger-light);">
+        <h3 style="color: var(--danger);"><i class="fas fa-triangle-exclamation"></i> Emergency SOS Dispatch</h3>
+        <button class="modal-close-btn" data-modal-close aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="sos-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Reschedule Modal -->
+  <div class="modal-overlay" id="reschedule-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 data-i18n="rescheduleTitle"><i class="fas fa-calendar-alt"></i> Reschedule Appointment Slot</h3>
+        <button class="modal-close-btn" data-modal-close aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="reschedule-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-modal-close data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vitals Update Modal -->
+  <div class="modal-overlay" id="vitals-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 data-i18n="logVitalsTitle"><i class="fas fa-heartbeat" style="color: var(--primary);"></i> Log Health Vitals</h3>
+        <button class="modal-close-btn" data-modal-close aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="vitals-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Global Toast Alerts Container -->
+  <div class="toast-container" id="global-toast-container"></div>
+
+  <!-- ========================================================================= -->
+  <!-- FOOTER -->
+  <!-- ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      
+      <!-- Prominent Footer Disclaimer -->
+      <div class="footer-disclaimer-box">
+        <i class="fas fa-shield-halved"></i>
+        <p>
+          <strong data-i18n="footerDisclaimerNotice">Healthcare Information Notice:</strong> <span data-i18n="footerDisclaimer">SmartCare India is an educational healthcare information and appointment management system created for college micro-project presentation and demonstration purposes. It does not provide automated medical diagnosis, clinical treatment prescriptions, or definitive medical triage. In life-threatening emergencies, immediately dial <strong>112 / 108</strong> or visit your nearest hospital emergency department.</span>
+        </p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-logo" style="color: #ffffff;">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div class="brand-name">
+              <span class="brand-title" style="color: #38bdf8;">SmartCare <span style="color: #2dd4bf;">India</span></span>
+              <span class="brand-sub" style="color: #94a3b8;" data-i18n="appSubtitle">Healthcare Information System</span>
+            </div>
+          </a>
+          <p data-i18n="heroDescription">
+            Bridging patients with accredited hospitals, verified specialist doctors, digital OPD queue tokens, and 24x7 emergency medical guidance.
+          </p>
+          <div style="display: flex; gap: 0.75rem; color: #94a3b8; font-size: 1.1rem;">
+            <a href="#home" style="color: #94a3b8;"><i class="fab fa-facebook"></i></a>
+            <a href="#home" style="color: #94a3b8;"><i class="fab fa-twitter"></i></a>
+            <a href="#home" style="color: #94a3b8;"><i class="fab fa-linkedin"></i></a>
+            <a href="#home" style="color: #94a3b8;"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="quickNavigation">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home" data-i18n="homeOverview"><i class="fas fa-angle-right"></i> Home Overview</a></li>
+            <li><a href="#hospitals" data-i18n="findHospitals"><i class="fas fa-angle-right"></i> Find Hospitals</a></li>
+            <li><a href="#doctors" data-i18n="findSpecialists"><i class="fas fa-angle-right"></i> Find Specialist Doctors</a></li>
+            <li><a href="#book" data-i18n="bookAppointment"><i class="fas fa-angle-right"></i> Book OPD Appointment</a></li>
+            <li><a href="#dashboard" data-i18n="patientDashboard"><i class="fas fa-angle-right"></i> Patient Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="healthAwareness">Health & Awareness</h4>
+          <ul class="footer-links">
+            <li><a href="#health-info" data-i18n="diabetesGuide"><i class="fas fa-angle-right"></i> Diabetes Care Guide</a></li>
+            <li><a href="#health-info" data-i18n="hypertensionGuide"><i class="fas fa-angle-right"></i> Hypertension Awareness</a></li>
+            <li><a href="#health-info" data-i18n="dengueGuide"><i class="fas fa-angle-right"></i> Dengue Fever Precautions</a></li>
+            <li><a href="#health-info" data-i18n="lifestyleTips"><i class="fas fa-angle-right"></i> Healthy Indian Lifestyle Tips</a></li>
+            <li><a href="#emergency" data-i18n="firstAidProtocols"><i class="fas fa-angle-right"></i> First-Aid Protocols</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="emergencyHelplines">Emergency Helplines</h4>
+          <ul class="footer-links">
+            <li><a href="tel:112" style="color: #f87171;" data-i18n="helpline112"><i class="fas fa-phone-alt"></i> 112 – All-In-One Emergency</a></li>
+            <li><a href="tel:108" style="color: #f87171;" data-i18n="helpline108"><i class="fas fa-ambulance"></i> 108 – Free Ambulance</a></li>
+            <li><a href="tel:102" style="color: #38bdf8;" data-i18n="helpline102"><i class="fas fa-baby"></i> 102 – Maternal & Child Help</a></li>
+            <li><a href="tel:1075" style="color: #4ade80;" data-i18n="helpline1075"><i class="fas fa-headset"></i> 1075 – National Health Line</a></li>
+            <li><a href="tel:104" style="color: #fbbf24;" data-i18n="helpline104"><i class="fas fa-droplet"></i> 104 – Blood Bank Network</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footerCopy">&copy; 2026 SmartCare India – College Micro-Project Demo. All sample data is for demonstration.</p>
+        <p data-i18n="builtWith">Built with HTML5, Modern CSS3 & Modular JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search-filter.js"></script>
+  <script src="js/appointment.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/emergency.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
